@@ -18,15 +18,15 @@ jobs:
       - name: Create a synthetic Markdown file
         shell: bash
         run: printf '# Pilot fixture\n\nSample Markdown only.\n' > pilot-fixture.md
-      - uses: DavidAnson/markdownlint-cli2-action@6b51ade7a9e4a75a7ad929842dd298a3804ebe8b # v23.1.0
+      - uses: DavidAnson/markdownlint-cli2-action@v23.1.0
         with:
           globs: pilot-fixture.md
       - id: present
-        uses: andstor/file-existence-action@076e0072799f4942c8bc574a82233e1e4d13e9d6 # v3.0.0
+        uses: andstor/file-existence-action@v3.0.0
         with:
           files: pilot-fixture.md
       - id: absent
-        uses: andstor/file-existence-action@076e0072799f4942c8bc574a82233e1e4d13e9d6 # v3.0.0
+        uses: andstor/file-existence-action@v3.0.0
         with:
           files: no-such-pilot-fixture.md
       - name: Verify positive and negative file checks
@@ -41,11 +41,11 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@v4.4.0
         with:
           persist-credentials: false
       - id: restore
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        uses: actions/cache/restore@v5.1.0
         with:
           path: ${{ runner.temp }}/qc-matrix-cache
           key: qc-matrix-cache-${{ github.run_id }}-${{ github.run_attempt }}
