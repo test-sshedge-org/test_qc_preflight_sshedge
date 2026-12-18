@@ -4,10 +4,10 @@
 version: 'v0.0.3'
 workflows:
     '.github/workflows/lockfile-pilot.yml':
-        - 'sshedge71/test-allowlist-action-src2-1796737202@a846bbe671bfc153134ccf69bebfc4d695383f41'
+        - 'sshedge71/test-allowlist-action-src2-1796737202@p06-lock-control'
 dependencies:
-    'sshedge71/test-allowlist-action-src2-1796737202@a846bbe671bfc153134ccf69bebfc4d695383f41':
-        ref: 'v2'
+    'sshedge71/test-allowlist-action-src2-1796737202@p06-lock-control':
+        ref: 'p06-lock-control'
         commit: 'sha1-a846bbe671bfc153134ccf69bebfc4d695383f41'
         owner_id: 206508314
         repo_id: 1488524043
