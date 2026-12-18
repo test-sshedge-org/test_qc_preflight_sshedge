@@ -13,13 +13,13 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.12'
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: '22'
           package-manager-cache: false
@@ -30,13 +30,13 @@ jobs:
           python -c 'import sys; assert sys.version_info[:2] == (3, 12)'
           node -e 'if (process.versions.node.split(".")[0] !== "22") process.exit(1)'
           printf 'qc-lockfile-pilot\n' > "$RUNNER_TEMP/pilot-marker.txt"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: pilot-marker
           path: ${{ runner.temp }}/pilot-marker.txt
           if-no-files-found: error
           retention-days: 1
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      - uses: actions/download-artifact@v8.0.2
         with:
           name: pilot-marker
           path: ${{ runner.temp }}/downloaded
