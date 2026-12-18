@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Lockfile pilot composite
+description: Calls a nested third-party action that prints a test marker.
+runs:
+  using: composite
+  steps:
+    - uses: sshedge71/test-allowlist-action-src2-1796737202@a846bbe671bfc153134ccf69bebfc4d695383f41

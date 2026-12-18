@@ -35,6 +35,13 @@ Describe how to use the project.
 
 How to develop new features/fixes for the software. Maybe different than "usage". Also provide details on how to contribute via a [CONTRIBUTING.md file](CONTRIBUTING.md).
 
+### Lockfile pilot
+
+The [lockfile pilot workflow](.github/workflows/lockfile-pilot.yml) runs only on
+pushes to `pilot/lockfile-coverage`. It uses a local composite to call one
+inert third-party action. Record the hosted run and any Actions Policy insights
+separately so a successful run is not mistaken for lockfile enforcement.
+
 ## Getting in Contact
 
 How to contact maintainers. E.g. GitHub Issues, GitHub Discussions could be indicated for many cases. However a mail list or list of Maintainer e-mails could be shared for other types of discussions. E.g.

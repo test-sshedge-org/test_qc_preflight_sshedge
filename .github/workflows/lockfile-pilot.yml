@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Lockfile pilot
+
+on:
+  push:
+    branches: [pilot/lockfile-coverage]
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: $/.github/actions/lockfile-pilot
