@@ -35,6 +35,13 @@ Describe how to use the project.
 
 How to develop new features/fixes for the software. Maybe different than "usage". Also provide details on how to contribute via a [CONTRIBUTING.md file](CONTRIBUTING.md).
 
+### SHA and lockfile pilot
+
+The [pilot smoke workflow](.github/workflows/dual-policy-matrix.yml) runs only on
+pushes to `pilot/dual-policy-matrix`. It checks out the candidate, verifies
+Python and Node, and round-trips a synthetic artifact. It uses no deployment
+credentials or production assets.
+
 ## Getting in Contact
 
 How to contact maintainers. E.g. GitHub Issues, GitHub Discussions could be indicated for many cases. However a mail list or list of Maintainer e-mails could be shared for other types of discussions. E.g.
