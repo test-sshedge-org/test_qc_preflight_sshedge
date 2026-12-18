@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Dual policy third-party smoke test
+
+on:
+  push:
+    branches: [pilot/dual-policy-matrix]
+    paths:
+      - .github/workflows/dual-policy-setup-uv.yml
+      - .github/workflows/actions.lock
+
+permissions: {}
+
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.11.32'
+          checksum: aab924fd522efd06f1c5f3b93a243864fc453132c94b2dc49f1371b528a4b967
+          require-checksums: true
+          download-from-astral-mirror: false
+          enable-cache: false
+      - name: Verify installed version
+        shell: bash
+        run: test "$(uv --version | cut -d ' ' -f 2)" = 0.11.32

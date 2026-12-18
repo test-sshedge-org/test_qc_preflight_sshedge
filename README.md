@@ -39,8 +39,10 @@ How to develop new features/fixes for the software. Maybe different than "usage"
 
 The [pilot smoke workflow](.github/workflows/dual-policy-matrix.yml) runs only on
 pushes to `pilot/dual-policy-matrix`. It checks out the candidate, verifies
-Python and Node, and round-trips a synthetic artifact. It uses no deployment
-credentials or production assets.
+Python and Node, and round-trips a synthetic artifact. The
+[third-party smoke workflow](.github/workflows/dual-policy-setup-uv.yml) checks
+that a pinned setup action installs the expected uv release. Neither workflow
+uses deployment credentials or production assets.
 
 ## Getting in Contact
 
