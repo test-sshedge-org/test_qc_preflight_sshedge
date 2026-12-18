@@ -43,7 +43,9 @@ Python and Node, and round-trips a synthetic artifact. The
 [third-party smoke workflow](.github/workflows/dual-policy-setup-uv.yml) checks
 that a pinned setup action installs the expected uv release. The
 [observed-actions smoke workflow](.github/workflows/dual-policy-observed-actions.yml)
-tests Markdown lint, file detection, checkout, cache lookup, and pnpm.
+tests Markdown lint, file detection, checkout, and cache lookup. A
+[separate pnpm probe](.github/workflows/dual-policy-pnpm.yml) isolates the
+pilot's permissions for that action.
 None of the pilot workflows use deployment credentials or production assets.
 
 ## Getting in Contact
