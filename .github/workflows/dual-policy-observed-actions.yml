@@ -1,0 +1,68 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Dual policy observed action smoke test
+
+on:
+  push:
+    branches: [pilot/dual-policy-matrix]
+    paths:
+      - .github/workflows/dual-policy-observed-actions.yml
+      - .github/workflows/actions.lock
+
+permissions: {}
+
+jobs:
+  markdown-and-files:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Create a synthetic Markdown file
+        shell: bash
+        run: printf '# Pilot fixture\n\nSample Markdown only.\n' > pilot-fixture.md
+      - uses: DavidAnson/markdownlint-cli2-action@6b51ade7a9e4a75a7ad929842dd298a3804ebe8b # v23.1.0
+        with:
+          globs: pilot-fixture.md
+      - id: present
+        uses: andstor/file-existence-action@076e0072799f4942c8bc574a82233e1e4d13e9d6 # v3.0.0
+        with:
+          files: pilot-fixture.md
+      - id: absent
+        uses: andstor/file-existence-action@076e0072799f4942c8bc574a82233e1e4d13e9d6 # v3.0.0
+        with:
+          files: no-such-pilot-fixture.md
+      - name: Verify positive and negative file checks
+        shell: bash
+        env:
+          PRESENT: ${{ steps.present.outputs.files_exists }}
+          ABSENT: ${{ steps.absent.outputs.files_exists }}
+        run: test "$PRESENT" = true && test "$ABSENT" = false
+  checkout-and-cache:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - id: restore
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: ${{ runner.temp }}/qc-matrix-cache
+          key: qc-matrix-cache-${{ github.run_id }}-${{ github.run_attempt }}
+          lookup-only: true
+      - name: Verify checkout and cache miss
+        shell: bash
+        env:
+          CACHE_HIT: ${{ steps.restore.outputs.cache-hit }}
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA" && test "$CACHE_HIT" != true
+  pnpm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+        with:
+          version: '10.11.0'
+          run_install: false
+      - name: Verify installed version
+        shell: bash
+        run: test "$(pnpm --version)" = 10.11.0

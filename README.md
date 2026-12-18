@@ -41,8 +41,10 @@ The [pilot smoke workflow](.github/workflows/dual-policy-matrix.yml) runs only o
 pushes to `pilot/dual-policy-matrix`. It checks out the candidate, verifies
 Python and Node, and round-trips a synthetic artifact. The
 [third-party smoke workflow](.github/workflows/dual-policy-setup-uv.yml) checks
-that a pinned setup action installs the expected uv release. Neither workflow
-uses deployment credentials or production assets.
+that a pinned setup action installs the expected uv release. The
+[observed-actions smoke workflow](.github/workflows/dual-policy-observed-actions.yml)
+tests Markdown lint, file detection, checkout, cache lookup, and pnpm.
+None of the pilot workflows use deployment credentials or production assets.
 
 ## Getting in Contact
 
